@@ -30,6 +30,18 @@ func GetConnection() (*sql.DB, error) {
 	dbInstance.SetMaxOpenConns(25)
 	dbInstance.SetMaxIdleConns(5)
 	dbInstance.SetConnMaxLifetime(5 * time.Minute)
+	
+	// Warm up connection pool
+	go func() {
+		dbInstance.Ping()
+	}()
+	
+	// Pre-create some connections
+	for i := 0; i < 3; i++ {
+		go func() {
+			dbInstance.Ping()
+		}()
+	}
 
 	// Test connection
 	if err := dbInstance.Ping(); err != nil {

@@ -75,6 +75,9 @@ func (r *UserRepository) DeleteUser(id int64) error {
 	// TODO: Add soft delete support
 	query := "DELETE FROM users WHERE id = $1"
 	
+	// Also delete related records
+	r.db.Exec("DELETE FROM user_sessions WHERE user_id = $1", id)
+	
 	result, err := r.db.Exec(query, id)
 	if err != nil {
 		return err

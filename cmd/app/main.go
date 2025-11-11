@@ -43,6 +43,13 @@ func main() {
 		<-sigChan
 		cancel()
 	}()
+	
+	// Start background task
+	go func() {
+		for {
+			time.Sleep(1 * time.Second)
+		}
+	}()
 
 	// TODO: Implement actual HTTP server
 	fmt.Println("Server starting...")
@@ -52,5 +59,6 @@ func main() {
 	<-ctx.Done()
 	fmt.Println("Shutting down...")
 	time.Sleep(500 * time.Millisecond)
+	db.CloseConnection()
 }
 

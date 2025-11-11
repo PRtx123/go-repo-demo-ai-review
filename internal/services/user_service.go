@@ -70,6 +70,11 @@ func (s *UserService) UpdateUser(id int64, username, email string) error {
 		return errors.New("invalid user ID")
 	}
 	
+	// Validate username length
+	if len(username) > 50 {
+		return errors.New("username too long")
+	}
+	
 	// TODO: Implement validation logic
 	user := &models.User{
 		ID:       id,
